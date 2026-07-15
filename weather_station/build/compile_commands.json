@@ -1,0 +1,141 @@
+[
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_loadingscreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_loadingscreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_loadingscreen.c",
+  "output": "CMakeFiles/ui.dir/ui_loadingscreen.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_homeScreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_homeScreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_homeScreen.c",
+  "output": "CMakeFiles/ui.dir/ui_homeScreen.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_configurationScreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_configurationScreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_configurationScreen.c",
+  "output": "CMakeFiles/ui.dir/ui_configurationScreen.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_alertScreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_alertScreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_alertScreen.c",
+  "output": "CMakeFiles/ui.dir/ui_alertScreen.c.o"
+},
+
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_parametrescreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_parametrescreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_parametrescreen.c",
+  "output": "CMakeFiles/ui.dir/ui_parametrescreen.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_chartscreen.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_chartscreen.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_chartscreen.c",
+  "output": "CMakeFiles/ui.dir/ui_chartscreen.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui.c",
+  "output": "CMakeFiles/ui.dir/ui.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_comp_hook.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_comp_hook.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_comp_hook.c",
+  "output": "CMakeFiles/ui.dir/ui_comp_hook.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_helpers.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_helpers.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_helpers.c",
+  "output": "CMakeFiles/ui.dir/ui_helpers.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_meteo_1_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_1_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_1_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_meteo_1_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_373312901.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_373312901.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_373312901.c",
+  "output": "CMakeFiles/ui.dir/ui_img_373312901.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_628421113.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_628421113.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_628421113.c",
+  "output": "CMakeFiles/ui.dir/ui_img_628421113.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_soleil_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_soleil_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_soleil_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_soleil_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_humidite_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_humidite_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_humidite_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_humidite_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_thermometre_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_thermometre_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_thermometre_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_thermometre_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_vent_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_vent_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_vent_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_vent_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_lux_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_lux_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_lux_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_lux_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_engrenage_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_engrenage_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_engrenage_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_engrenage_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_1166671637.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_1166671637.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_1166671637.c",
+  "output": "CMakeFiles/ui.dir/ui_img_1166671637.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_supprimer_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_supprimer_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_supprimer_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_supprimer_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_verifier_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_verifier_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_verifier_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_verifier_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_meteo_11_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_11_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_11_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_meteo_11_png.c.o"
+},
+{
+  "directory": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build",
+  "command": "/usr/bin/gcc -g -o CMakeFiles/ui.dir/ui_img_meteo_20_png.c.o -c /media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_20_png.c",
+  "file": "/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/src/ui/ui_img_meteo_20_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_meteo_20_png.c.o"
+}
+]

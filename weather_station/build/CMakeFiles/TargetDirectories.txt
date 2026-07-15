@@ -1,0 +1,3 @@
+/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build/CMakeFiles/ui.dir
+/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build/CMakeFiles/edit_cache.dir
+/media/tody-pascal/D/Project/PlatformIO/Weather_Station/weather_station/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"name": "weather_station",
+			"path": "."
+		}
+	],
+	"settings": {
+		"cmake.ignoreCMakeListsMissing": true,
+		"cmake.configureOnOpen": false,
+		"cmake.enableAutomaticKitScan": false,
+		"cmake.sourceDirectory": "${workspaceFolder}/nonexistent",
+		"docwriter.style": "Doxygen",
+		"git.ignoreLimitWarning": true
+	}
+}

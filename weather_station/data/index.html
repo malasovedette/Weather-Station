@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherOS — Station Météo ESP32</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026-04-27-1" />
+</head>
+<body>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="brand-name">WeatherOS</span>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PRINCIPAL</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+        <span class="nav-badge" id="nav-live-badge">LIVE</span>
+      </a>
+      <a href="#" class="nav-item" data-page="prevision">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+        <span>Prévision</span>
+      </a>
+      <a href="#" class="nav-item" data-page="historique">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Historique</span>
+      </a>
+      <a href="#" class="nav-item" data-page="alertes">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Alertes</span>
+        <span class="nav-badge danger" id="nav-alert-badge" style="display:none">!</span>
+      </a>
+
+      <div class="nav-section-label">SYSTÈME</div>
+      <a href="#" class="nav-item" data-page="parametres">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Paramètres</span>
+      </a>
+      <a href="#" class="nav-item" data-page="diagnostic">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5m4 0h4M9 14v7m0 0H5m4 0h4m6-14v11m0 0h-4m4 0h2"/></svg>
+        <span>Diagnostic</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="station-status">
+        <div class="status-dot" id="conn-dot"></div>
+        <div class="status-info">
+          <span class="status-label">ESP32</span>
+          <span class="status-ip" id="sidebar-ip">0.0.0.0</span>
+        </div>
+      </div>
+      <div class="uptime-line">
+        <span>Uptime</span>
+        <span id="sidebar-uptime">--</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="layout-shell">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-menu" id="topbar-menu-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-breadcrumb">
+          <span id="page-title">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock">
+          <span id="topbar-time">--:--:--</span>
+          <span id="topbar-date" class="topbar-date">--/--/----</span>
+        </div>
+        <div class="sync-pill" id="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="sync-label">Sync...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════ PAGES ═══════════ -->
+    <main class="page-area">
+
+      <!-- ─── PAGE: DASHBOARD ─── -->
+      <section class="page active" id="page-dashboard">
+        <!-- Hero weather card -->
+        <div class="weather-hero">
+          <div class="hero-weather-main">
+            <div class="weather-anim-wrap" id="weather-anim">
+              <!-- Animation météo injectée par JS -->
+            </div>
+            <div class="hero-text">
+              <div class="hero-condition" id="hero-condition">Attente...</div>
+              <div class="hero-temp-big" id="hero-temp-big">--.-<span>°C</span></div>
+              <div class="hero-sub">
+                <span>Ressenti <b id="hero-heat">--</b>°</span>
+                <span class="dot-sep">·</span>
+                <span>Rosée <b id="hero-dew">--</b>°</span>
+                <span class="dot-sep">·</span>
+                <span>Pression <b id="hero-pressure-small">--</b> hPa</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-side-cards">
+            <div class="hero-side-metric">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg>
+              <div>
+                <div class="hsm-label">Heure station</div>
+                <div class="hsm-val" id="hsm-clock">--:--:--</div>
+              </div>
+            </div>
+            <div class="hero-side-metric">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+              <div>
+                <div class="hsm-label">Réseau</div>
+                <div class="hsm-val" id="hsm-network">Hors ligne</div>
+              </div>
+            </div>
+            <div class="hero-side-metric">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+              <div>
+                <div class="hsm-label">MQTT</div>
+                <div class="hsm-val" id="hsm-mqtt">--</div>
+              </div>
+            </div>
+            <div class="hero-side-metric">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.4a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 14.92z"/></svg>
+              <div>
+                <div class="hsm-label">RSSI</div>
+                <div class="hsm-val" id="hsm-rssi">-- dBm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics grid -->
+        <div class="metrics-strip">
+          <div class="metric-tile amber">
+            <div class="tile-icon">🌡️</div>
+            <div class="tile-body">
+              <div class="tile-label">Température</div>
+              <div class="tile-value" id="m-temp">--.-</div>
+              <div class="tile-unit">°C</div>
+            </div>
+            <div class="tile-sparkline" id="spark-temp"></div>
+          </div>
+          <div class="metric-tile cyan">
+            <div class="tile-icon">💧</div>
+            <div class="tile-body">
+              <div class="tile-label">Humidité</div>
+              <div class="tile-value" id="m-hum">--</div>
+              <div class="tile-unit">%</div>
+            </div>
+            <div class="tile-sparkline" id="spark-hum"></div>
+          </div>
+          <div class="metric-tile emerald">
+            <div class="tile-icon">📊</div>
+            <div class="tile-body">
+              <div class="tile-label">Pression</div>
+              <div class="tile-value" id="m-press">----</div>
+              <div class="tile-unit">hPa</div>
+            </div>
+            <div class="tile-sparkline" id="spark-press"></div>
+          </div>
+          <div class="metric-tile indigo">
+            <div class="tile-icon">☀️</div>
+            <div class="tile-body">
+              <div class="tile-label">Luminosité</div>
+              <div class="tile-value" id="m-lux">----</div>
+              <div class="tile-unit">lux</div>
+            </div>
+            <div class="tile-sparkline" id="spark-lux"></div>
+          </div>
+          <div class="metric-tile rose">
+            <div class="tile-icon">🌫️</div>
+            <div class="tile-body">
+              <div class="tile-label">Point de rosée</div>
+              <div class="tile-value" id="m-dew">--.-</div>
+              <div class="tile-unit">°C</div>
+            </div>
+          </div>
+          <div class="metric-tile orange">
+            <div class="tile-icon">🔥</div>
+            <div class="tile-body">
+              <div class="tile-label">Heat Index</div>
+              <div class="tile-value" id="m-heat">--.-</div>
+              <div class="tile-unit">°C</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════ GRAND CHART INTERACTIF ═══════════ -->
+        <div class="megachart-panel" id="megachart-panel">
+          <!-- Header -->
+          <div class="megachart-header">
+            <div class="megachart-title-group">
+              <div class="panel-eyebrow">Statistiques dans le temps</div>
+              <h2 class="panel-title">Graphique principal</h2>
+            </div>
+            <!-- Series toggles -->
+            <div class="series-toggles">
+              <button class="series-btn active" data-series="temperature" style="--sc:#ffb84d">
+                <span class="series-dot"></span>Température
+              </button>
+              <button class="series-btn active" data-series="humidity" style="--sc:#4dd9ff">
+                <span class="series-dot"></span>Humidité
+              </button>
+              <button class="series-btn active" data-series="pressure" style="--sc:#5ef7a0">
+                <span class="series-dot"></span>Pression
+              </button>
+              <button class="series-btn" data-series="lux" style="--sc:#9fa8ff">
+                <span class="series-dot"></span>Luminosité
+              </button>
+            </div>
+            <!-- Time range -->
+            <div class="time-range-group">
+              <button class="range-btn active" data-range="all">Tout</button>
+              <button class="range-btn" data-range="15">15 pts</button>
+              <button class="range-btn" data-range="30">30 pts</button>
+              <span class="pts-badge" id="history-count">0 pts</span>
+            </div>
+          </div>
+
+          <!-- Stat summary bar -->
+          <div class="stat-summary-bar" id="stat-summary-bar">
+            <div class="stat-chip" id="stat-temp">
+              <span class="sc-label">🌡 Temp</span>
+              <span class="sc-min">min --</span>
+              <span class="sc-cur" style="color:#ffb84d">-- °C</span>
+              <span class="sc-max">max --</span>
+            </div>
+            <div class="stat-chip" id="stat-hum">
+              <span class="sc-label">💧 Humidité</span>
+              <span class="sc-min">min --</span>
+              <span class="sc-cur" style="color:#4dd9ff">-- %</span>
+              <span class="sc-max">max --</span>
+            </div>
+            <div class="stat-chip" id="stat-press">
+              <span class="sc-label">📊 Pression</span>
+              <span class="sc-min">min --</span>
+              <span class="sc-cur" style="color:#5ef7a0">-- hPa</span>
+              <span class="sc-max">max --</span>
+            </div>
+            <div class="stat-chip" id="stat-lux">
+              <span class="sc-label">☀ Lux</span>
+              <span class="sc-min">min --</span>
+              <span class="sc-cur" style="color:#9fa8ff">-- lx</span>
+              <span class="sc-max">max --</span>
+            </div>
+          </div>
+
+          <!-- Main chart canvas area -->
+          <div class="megachart-wrap">
+            <div class="megachart-yaxis" id="megachart-yaxis"></div>
+            <div class="megachart-canvas-wrap">
+              <canvas id="megachart-canvas" height="260"></canvas>
+              <!-- Crosshair tooltip -->
+              <div class="chart-tooltip" id="chart-tooltip" style="display:none">
+                <div class="ct-time" id="ct-time">--:--</div>
+                <div id="ct-values"></div>
+              </div>
+              <!-- Crosshair line -->
+              <div class="crosshair-line" id="crosshair-line" style="display:none"></div>
+            </div>
+            <div class="megachart-xaxis" id="megachart-xaxis"></div>
+          </div>
+
+          <!-- Mini charts row -->
+          <div class="minichart-row">
+            <div class="minichart-block">
+              <div class="minichart-head">
+                <strong>Température</strong>
+                <span class="trend-badge" id="trend-temp">--</span>
+              </div>
+              <canvas id="chart-temp" height="60"></canvas>
+            </div>
+            <div class="minichart-block">
+              <div class="minichart-head">
+                <strong>Humidité</strong>
+                <span class="trend-badge" id="trend-hum">--</span>
+              </div>
+              <canvas id="chart-hum" height="60"></canvas>
+            </div>
+            <div class="minichart-block">
+              <div class="minichart-head">
+                <strong>Pression</strong>
+                <span class="trend-badge" id="trend-press">--</span>
+              </div>
+              <canvas id="chart-press" height="60"></canvas>
+            </div>
+            <div class="minichart-block">
+              <div class="minichart-head">
+                <strong>Luminosité</strong>
+                <span class="trend-badge" id="trend-lux">--</span>
+              </div>
+              <canvas id="chart-lux" height="60"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: PRÉVISION ─── -->
+      <section class="page" id="page-prevision">
+        <div class="forecast-hero-wrap">
+          <div class="forecast-big-card">
+            <div class="forecast-anim-zone" id="forecast-anim-big"></div>
+            <div class="forecast-big-text">
+              <div class="forecast-condition-big" id="fc-condition">Attente des données</div>
+              <div class="forecast-sub-row">
+                <div class="forecast-kpi">
+                  <div class="fkpi-label">Confiance</div>
+                  <div class="fkpi-val" id="fc-confidence">--%</div>
+                </div>
+                <div class="forecast-kpi">
+                  <div class="fkpi-label">Pluie</div>
+                  <div class="fkpi-val" id="fc-rain">--%</div>
+                </div>
+                <div class="forecast-kpi">
+                  <div class="fkpi-label">Score météo</div>
+                  <div class="fkpi-val" id="fc-score">--/100</div>
+                </div>
+              </div>
+              <div class="forecast-trend-tag" id="fc-trend-tag">--</div>
+            </div>
+          </div>
+          <div class="pressure-history-card">
+            <div class="panel-eyebrow">Barométrie</div>
+            <div class="pres-kpis">
+              <div class="pkpi">
+                <div class="pkpi-label">Δ 3 heures</div>
+                <div class="pkpi-val" id="fc-dp3h">-- hPa</div>
+              </div>
+              <div class="pkpi">
+                <div class="pkpi-label">Δ 1 heure</div>
+                <div class="pkpi-val" id="fc-dp1h">-- hPa</div>
+              </div>
+            </div>
+            <canvas id="chart-pressure-history" height="120"></canvas>
+            <div class="trend-arrow-row" id="fc-trend-arrow">
+              <span id="fc-trend-icon">→</span>
+              <span id="fc-trend-text">Stable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comfort indices -->
+        <div class="comfort-grid">
+          <div class="comfort-card">
+            <div class="cc-label">Confort Global</div>
+            <div class="cc-ring-wrap">
+              <svg class="cc-ring" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                <circle id="ring-comfort" cx="40" cy="40" r="32" fill="none" stroke="#8be7c4" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/>
+              </svg>
+              <span class="cc-val" id="val-comfort">--</span>
+            </div>
+          </div>
+          <div class="comfort-card">
+            <div class="cc-label">Confort Thermique</div>
+            <div class="cc-ring-wrap">
+              <svg class="cc-ring" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                <circle id="ring-thermal" cx="40" cy="40" r="32" fill="none" stroke="#ffb84d" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/>
+              </svg>
+              <span class="cc-val" id="val-thermal">--</span>
+            </div>
+          </div>
+          <div class="comfort-card">
+            <div class="cc-label">Confort Hygrométrique</div>
+            <div class="cc-ring-wrap">
+              <svg class="cc-ring" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                <circle id="ring-hygro" cx="40" cy="40" r="32" fill="none" stroke="#79d2ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/>
+              </svg>
+              <span class="cc-val" id="val-hygro">--</span>
+            </div>
+          </div>
+          <div class="comfort-card">
+            <div class="cc-label">Confort Lumineux</div>
+            <div class="cc-ring-wrap">
+              <svg class="cc-ring" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                <circle id="ring-light" cx="40" cy="40" r="32" fill="none" stroke="#b2bcff" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)"/>
+              </svg>
+              <span class="cc-val" id="val-light">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: HISTORIQUE ─── -->
+      <section class="page" id="page-historique">
+        <div class="histo-controls">
+          <div class="panel-eyebrow">Archivage SD / Mémoire</div>
+          <h2 class="panel-title">Historique des mesures</h2>
+        </div>
+        <div class="histo-charts-full">
+          <div class="histo-chart-block">
+            <div class="chart-block-head"><strong>Température 24h</strong></div>
+            <canvas id="histo-temp" height="140"></canvas>
+          </div>
+          <div class="histo-chart-block">
+            <div class="chart-block-head"><strong>Humidité 24h</strong></div>
+            <canvas id="histo-hum" height="140"></canvas>
+          </div>
+          <div class="histo-chart-block">
+            <div class="chart-block-head"><strong>Pression 24h</strong></div>
+            <canvas id="histo-press" height="140"></canvas>
+          </div>
+          <div class="histo-chart-block">
+            <div class="chart-block-head"><strong>Luminosité 24h</strong></div>
+            <canvas id="histo-lux" height="140"></canvas>
+          </div>
+        </div>
+        <div class="advanced-stats-grid">
+          <div class="adv-stat-card">
+            <div class="adv-label">Humidex</div>
+            <div class="adv-val" id="adv-humidex">--</div>
+            <div class="adv-unit">°C (ressenti canadien)</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Densité de l'air</div>
+            <div class="adv-val" id="adv-density">--</div>
+            <div class="adv-unit">kg/m³</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Altitude barométrique</div>
+            <div class="adv-val" id="adv-altitude">--</div>
+            <div class="adv-unit">m</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Pression niveau mer</div>
+            <div class="adv-val" id="adv-slp">--</div>
+            <div class="adv-unit">hPa</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Humidité absolue</div>
+            <div class="adv-val" id="adv-abs-hum">--</div>
+            <div class="adv-unit">g/m³</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Indice UV estimé</div>
+            <div class="adv-val" id="adv-uv">--</div>
+            <div class="adv-unit">0–11+</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">DLI (integral)</div>
+            <div class="adv-val" id="adv-dli">--</div>
+            <div class="adv-unit">mol/m²/jour</div>
+          </div>
+          <div class="adv-stat-card">
+            <div class="adv-label">Risque condensation</div>
+            <div class="adv-val" id="adv-condensation">--</div>
+            <div class="adv-unit">point de rosée proche</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: ALERTES ─── -->
+      <section class="page" id="page-alertes">
+        <div class="alertes-header">
+          <div>
+            <div class="panel-eyebrow">Notifications</div>
+            <h2 class="panel-title">Alertes actives</h2>
+          </div>
+          <div class="alert-actions-row">
+            <button class="btn-ghost" onclick="sendCommand('sync_rtc')">Sync RTC</button>
+            <button class="btn-ghost" onclick="sendCommand('toggle_wifi')">Basculer WiFi</button>
+            <button class="btn-danger" onclick="sendCommand('erase_data')">Effacer SD</button>
+          </div>
+        </div>
+        <div class="current-alert-banner" id="current-alert-banner">
+          <div class="cab-icon" id="cab-icon">⚠️</div>
+          <div class="cab-body">
+            <div class="cab-title">Aucune alerte active</div>
+            <div class="cab-meta" id="cab-meta">Tous les capteurs fonctionnent normalement</div>
+          </div>
+          <div class="cab-severity" id="cab-severity"></div>
+        </div>
+        <div class="notifications-list" id="notifications-list">
+          <div class="notif-empty">Aucune notification récente</div>
+        </div>
+        <div class="thresholds-preview">
+          <div class="panel-eyebrow" style="margin-bottom:0.8rem">Seuils configurés</div>
+          <div class="threshold-chips" id="threshold-chips">
+            <!-- Injectés par JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: PARAMÈTRES ─── -->
+      <section class="page" id="page-parametres">
+        <div class="panel-eyebrow">Configuration</div>
+        <h2 class="panel-title" style="margin-bottom:1.5rem">Paramètres embarqués</h2>
+
+        <form id="settings-form" class="settings-layout">
+          <!-- WiFi -->
+          <div class="settings-card">
+            <div class="settings-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              Réseau WiFi
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>SSID</label>
+                <input id="ssid" name="ssid" type="text" autocomplete="off" placeholder="Nom du réseau" />
+              </div>
+              <div class="form-field">
+                <label>Mot de passe</label>
+                <input id="password" name="password" type="password" placeholder="Laisser vide pour conserver" />
+              </div>
+            </div>
+            <div class="form-field-inline">
+              <label>Reconnecter WiFi après sauvegarde</label>
+              <select id="reconnect-wifi" name="reconnect_wifi">
+                <option value="true">Oui</option>
+                <option value="false">Non</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Affichage -->
+          <div class="settings-card">
+            <div class="settings-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Affichage
+            </div>
+            <div class="brightness-control">
+              <label>Luminosité écran</label>
+              <div class="brightness-row">
+                <input id="brightness" name="brightness" type="range" min="0" max="255" />
+                <span class="brightness-badge" id="brightness-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calibration -->
+          <div class="settings-card">
+            <div class="settings-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+              Calibration capteurs
+            </div>
+            <div class="calibration-grid">
+              <div class="form-field">
+                <label>Offset Température</label>
+                <input id="cal-temp" type="number" step="0.1" placeholder="0.0" />
+              </div>
+              <div class="form-field">
+                <label>Offset Humidité</label>
+                <input id="cal-humidity" type="number" step="0.1" placeholder="0.0" />
+              </div>
+              <div class="form-field">
+                <label>Offset Pression</label>
+                <input id="cal-pressure" type="number" step="0.1" placeholder="0.0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Seuils d'alerte -->
+          <div class="settings-card span-full">
+            <div class="settings-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Seuils d'alertes
+            </div>
+            <div class="thresholds-grid">
+              <div class="form-field"><label>Temp. haute (°C)</label><input id="alert-temp-high" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Temp. basse (°C)</label><input id="alert-temp-low" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Risque gel (°C)</label><input id="alert-temp-frost" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Humidité haute (%)</label><input id="alert-humidity-high" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Humidité basse (%)</label><input id="alert-humidity-low" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Pression basse (hPa)</label><input id="alert-pressure-low" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Chute pression 1h</label><input id="alert-pressure-drop" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Heat Index haut (°C)</label><input id="alert-heat-index" type="number" step="0.1"/></div>
+              <div class="form-field"><label>Luminosité haute (lux)</label><input id="alert-lux-high" type="number" step="1"/></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              Sauvegarder
+            </button>
+            <button type="button" class="btn-ghost" id="refresh-settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Recharger
+            </button>
+            <span id="form-status" class="form-status-msg">Prêt</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ─── PAGE: DIAGNOSTIC ─── -->
+      <section class="page" id="page-diagnostic">
+        <div class="panel-eyebrow">Système</div>
+        <h2 class="panel-title" style="margin-bottom:1.5rem">Diagnostic ESP32</h2>
+
+        <div class="diag-grid">
+          <div class="diag-card">
+            <div class="diag-card-title">Connectivité</div>
+            <div class="diag-row">
+              <span>WiFi</span>
+              <span class="diag-val" id="diag-wifi">--</span>
+            </div>
+            <div class="diag-row">
+              <span>MQTT</span>
+              <span class="diag-val" id="diag-mqtt">--</span>
+            </div>
+            <div class="diag-row">
+              <span>RSSI</span>
+              <span class="diag-val" id="diag-rssi">-- dBm</span>
+            </div>
+            <div class="diag-row">
+              <span>Adresse IP</span>
+              <span class="diag-val" id="diag-ip">0.0.0.0</span>
+            </div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-card-title">Ressources</div>
+            <div class="diag-row">
+              <span>Mémoire libre</span>
+              <span class="diag-val" id="diag-heap">-- KB</span>
+            </div>
+            <div class="diag-row">
+              <span>Uptime</span>
+              <span class="diag-val" id="diag-uptime">--</span>
+            </div>
+            <div class="diag-row">
+              <span>Erreurs capteurs</span>
+              <span class="diag-val" id="diag-errors">0</span>
+            </div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-card-title">Capteurs</div>
+            <div class="diag-row">
+              <span>BME280</span>
+              <span class="diag-val" id="diag-bme">--</span>
+            </div>
+            <div class="diag-val" id="diag-bh">--</div>
+            <div class="diag-row">
+              <span>BH1750</span>
+            </div>
+            <div class="diag-row">
+              <span>RTC</span>
+              <span class="diag-val" id="diag-rtc">--</span>
+            </div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-card-title">Commandes rapides</div>
+            <div class="cmd-btns">
+              <button class="cmd-btn" onclick="sendCommand('toggle_wifi')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                Basculer WiFi
+              </button>
+              <button class="cmd-btn" onclick="sendCommand('sync_rtc')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Sync RTC
+              </button>
+              <button class="cmd-btn danger" onclick="sendCommand('erase_data')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Effacer SD
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rtos-card">
+          <div class="settings-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+            Tâches FreeRTOS
+          </div>
+          <div class="rtos-tasks">
+            <div class="rtos-task">
+              <span class="rtos-task-name">ws_logic</span>
+              <div class="rtos-bar-wrap"><div class="rtos-bar" style="width:60%; background:#9af0a4"></div></div>
+              <span class="rtos-core">Core 0</span>
+            </div>
+            <div class="rtos-task">
+              <span class="rtos-task-name">ws_display</span>
+              <div class="rtos-bar-wrap"><div class="rtos-bar" style="width:40%; background:#79d2ff"></div></div>
+              <span class="rtos-core">Core 1</span>
+            </div>
+            <div class="rtos-task">
+              <span class="rtos-task-name">ws_cloud</span>
+              <div class="rtos-bar-wrap"><div class="rtos-bar" style="width:25%; background:#b2bcff"></div></div>
+              <span class="rtos-core">Core 0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+<script src="app.js?v=2026-04-27-1" defer></script>
+</body>
+</html>
